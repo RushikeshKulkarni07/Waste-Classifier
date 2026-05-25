@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.DS_Store
+# model and dataset artifacts
+*.h5
+*.hdf5
+*.zip
+garbage-classification.zip
+waste_classifier.h5
