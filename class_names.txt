@@ -1,0 +1,6 @@
+Garbage classification
+cardboard
+glass
+metal
+paper
+plastic

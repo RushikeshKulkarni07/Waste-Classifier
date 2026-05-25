@@ -1,0 +1,35 @@
+.app-shell {
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+}
+
+button.button-primary,
+button.button-secondary {
+  border-radius: 14px;
+  padding: 0.95rem 1.2rem;
+  font-weight: 700;
+}
+
+button.button-primary {
+  background: linear-gradient(135deg, #5db4ff, #4d8fe8);
+  color: #ffffff;
+}
+
+button.button-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+button.button-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}

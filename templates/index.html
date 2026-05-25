@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waste Classifier</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <h1>Waste Classifier</h1>
+            <p>Upload a waste image and let the prediction brain identify the category.</p>
+        </header>
+
+        <section class="card upload-card">
+            <form id="predict-form">
+                <label for="image-input">Choose an image</label>
+                <input id="image-input" name="image" type="file" accept="image/*" required />
+                <button type="submit">Predict</button>
+            </form>
+            <div id="message" class="message"></div>
+        </section>
+
+        <section class="card result-card hidden" id="result-card">
+            <h2>Prediction Result</h2>
+            <div class="result-row"><strong>Class:</strong> <span id="predicted-class"></span></div>
+            <div class="result-row"><strong>Confidence:</strong> <span id="predicted-confidence"></span></div>
+            <div class="scores-table" id="scores-table"></div>
+        </section>
+
+        <footer>
+            <p>Available classes: {{ classes | join(', ') }}</p>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('predict-form');
+        const message = document.getElementById('message');
+        const resultCard = document.getElementById('result-card');
+        const predictedClass = document.getElementById('predicted-class');
+        const predictedConfidence = document.getElementById('predicted-confidence');
+        const scoresTable = document.getElementById('scores-table');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            message.textContent = 'Predicting...';
+            resultCard.classList.add('hidden');
+            scoresTable.innerHTML = '';
+
+            const fileInput = document.getElementById('image-input');
+            const file = fileInput.files[0];
+            if (!file) {
+                message.textContent = 'Please choose an image first.';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    message.textContent = data.error || 'Prediction failed.';
+                    return;
+                }
+
+                predictedClass.textContent = data.class;
+                predictedConfidence.textContent = `${data.confidence}%`;
+                message.textContent = '';
+                resultCard.classList.remove('hidden');
+
+                const rows = Object.entries(data.scores)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([name, value]) => `<div class="score-row"><span>${name}</span><span>${value}%</span></div>`)
+                    .join('');
+                scoresTable.innerHTML = rows;
+            } catch (error) {
+                message.textContent = 'Could not connect to the prediction server.';
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>
